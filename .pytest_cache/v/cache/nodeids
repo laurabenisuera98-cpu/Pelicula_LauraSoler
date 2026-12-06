@@ -1,0 +1,5 @@
+[
+  "test_main.py::test_candidato_parcial",
+  "test_main.py::test_candidato_perfecto",
+  "test_main.py::test_ranking_ordenado"
+]
