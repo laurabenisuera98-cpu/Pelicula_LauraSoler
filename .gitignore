@@ -1,0 +1,4 @@
+.env
+data/cvs/
+__pycache__/
+.pytest_cache/
