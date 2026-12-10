@@ -29,30 +29,9 @@ Todo en minusculas y con guiones.
 | Repositorio Docker | <app> | preseleccion |
 | Etiquetas (labels) | app, env | app=preseleccion-cvs, env=dev |
 
-## 4. Comandos (los ejecuta la alumna en su proyecto EDEM)
-Sustituye TU_PROYECTO por el ID de tu proyecto.
-
-```
-# Configuracion de gcloud
-gcloud auth login
-gcloud config configurations create edem-dev
-gcloud config set project TU_PROYECTO
-gcloud config set compute/region europe-southwest1
-
-# Activar solo las APIs necesarias
-gcloud services enable run.googleapis.com artifactregistry.googleapis.com iam.googleapis.com logging.googleapis.com
-
-# Repositorio de imagenes Docker, con etiquetas
-gcloud artifacts repositories create preseleccion --repository-format=docker --location=europe-southwest1 --labels=app=preseleccion-cvs,env=dev
-
-# Identidad propia de la aplicacion
-gcloud iam service-accounts create sa-preseleccion-api --display-name="API de preseleccion de candidatos"
-```
-
-El presupuesto se crea desde la consola: Facturacion > Presupuestos y alertas,
-limitado a tu proyecto, con alertas al 50 %, 90 % y 100 %.
-
-## 5. Subir la imagen (siguiente paso del proyecto)
+## 4. Subir la imagen (siguiente paso del proyecto)
+El repositorio de imagenes, la cuenta de servicio y las APIs se crean con Terraform
+(carpeta terraform): `tf apply`. Despues se sube la imagen:
 ```
 gcloud auth configure-docker europe-southwest1-docker.pkg.dev
 docker build --platform linux/amd64 -t europe-southwest1-docker.pkg.dev/TU_PROYECTO/preseleccion/api:v1 .
@@ -61,11 +40,11 @@ docker push europe-southwest1-docker.pkg.dev/TU_PROYECTO/preseleccion/api:v1
 Nota: `--platform linux/amd64` es necesario en Mac con chip Apple; si no, falla con "exec format error".
 Se despliega siempre una version concreta (v1), nunca "latest".
 
-## 6. Seguridad y cumplimiento
+## 5. Seguridad y cumplimiento
 - Datos ficticios mientras sea un proyecto de curso. Con datos reales: RGPD y AI Act (alto riesgo).
 - Minimo privilegio: la service account solo tendra los roles que necesite su tarea.
 - La API del proyecto aun no tiene autenticacion: antes de uso real, anadir clave de API o JWT.
 
-## 7. Limpieza (para no gastar credito)
+## 6. Limpieza (para no gastar credito)
 - Borrar maquinas virtuales y discos que no se usen: se cobran aunque esten parados.
 - Borrar imagenes antiguas de Artifact Registry al terminar.
