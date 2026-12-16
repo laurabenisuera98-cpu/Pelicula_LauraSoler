@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: preseleccion
+    description: "Datos de origen cargados desde ranking.csv (datos ficticios)."
+    tables:
+      - name: ranking

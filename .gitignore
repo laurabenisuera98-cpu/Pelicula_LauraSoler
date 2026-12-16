@@ -8,3 +8,7 @@ __pycache__/
 *.tfstate
 *.tfstate.*
 terraform.tfvars
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+logs/

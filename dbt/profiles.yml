@@ -1,0 +1,10 @@
+preseleccion_cvs:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'TU_PROYECTO') }}"
+      dataset: preseleccion_dbt
+      location: europe-southwest1
+      threads: 1

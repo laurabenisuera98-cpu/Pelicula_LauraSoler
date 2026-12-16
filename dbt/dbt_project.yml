@@ -1,0 +1,10 @@
+name: preseleccion_cvs
+version: "1.0.0"
+profile: preseleccion_cvs
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  preseleccion_cvs:
+    +materialized: view

@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_candidatos
+    description: "Candidatos con nombres y tipos limpios."
+    columns:
+      - name: nombre
+        description: "Nombre del candidato (ficticio)."
+        tests:
+          - not_null
+          - unique
+      - name: puntuacion
+        description: "Porcentaje de requisitos cumplidos (0-100)."
+        tests:
+          - not_null
+
+  - name: ranking_final
+    description: "Ranking de candidatos con posicion y marca de preseleccion."
+    columns:
+      - name: posicion
+        tests:
+          - not_null
+
+  - name: resumen
+    description: "Cifras resumen del proceso de preseleccion."
