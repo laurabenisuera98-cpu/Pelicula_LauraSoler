@@ -1,4 +1,8 @@
 FROM python:3.11-slim
 WORKDIR /app
-COPY . .
-CMD ["python", "main.py"]
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY main.py api.py ./
+RUN useradd -m app
+USER app
+CMD ["sh", "-c", "uvicorn api:app --host 0.0.0.0 --port ${PORT:-8080}"]
